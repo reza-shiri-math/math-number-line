@@ -1,5 +1,46 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>جمع اعداد صحیح</title><style>body{font-family:"B Nazanin",Nazanin,Tahoma,Arial;max-width:900px;margin:30px auto;padding:15px}input,button{font-family:"B Nazanin",Nazanin,Tahoma,Arial;font-size:20px;padding:8px;margin:5px}svg{display:block;max-width:none;border:1px solid #bbb} #viewport{overflow-x:auto;direction:ltr;max-width:100%} #plot{max-width:none} input[type=number]{width:75px} input[type=range]{width:160px}#eq{text-align:center;font-size:30px;direction:ltr;unicode-bidi:isolate}svg text{font-family:"B Nazanin",Nazanin,Tahoma,Arial;direction:ltr;unicode-bidi:bidi-override}</style><style>
-body{max-width:1200px;margin:8px auto;padding:10px 14px}h2{font-size:25px;margin:4px 0}.credit{font-size:24px;font-weight:bold;margin:2px 0 8px;color:#245b83}
+<section style="margin:20px auto;padding:15px;border:1px solid #ccc;border-radius:10px;max-width:700px">
+  <h3>پیشنهادها و نظرات شما</h3>
+  <p>اگر پیشنهادی برای بهتر شدن ابزار دارید، برای ما بنویسید.</p>
+  <textarea id="feedbackMessage" maxlength="2000"
+    placeholder="نظر یا پیشنهاد خود را بنویسید..."
+    style="width:100%;height:100px;font:18px Tahoma;padding:10px;box-sizing:border-box"></textarea>
+  <button type="button" id="sendFeedback">ارسال نظر</button>
+  <span id="feedbackStatus"></span>
+</section>
+ <script>
+const feedbackClient = window.supabase.createClient(
+  'https://vfvshbrxyjgoirhwyrpa.supabase.co',
+  'sb_publishable_9SQIPg-4tnpywc2V74EY1A_b5pu-11u'
+);
+
+document.getElementById('sendFeedback').addEventListener('click', async () => {
+  const box = document.getElementById('feedbackMessage');
+  const status = document.getElementById('feedbackStatus');
+  const message = box.value.trim();
+
+  if (!message) {
+    status.textContent = 'لطفاً متن پیشنهاد را بنویسید.';
+    return;
+  }
+
+  status.textContent = 'در حال ارسال...';
+
+  const { error } = await feedbackClient
+    .from('feedback')
+    .insert({ message });
+
+  if (error) {
+    status.textContent = 'ارسال انجام نشد؛ دوباره تلاش کنید.';
+    console.error(error);
+    return;
+  }
+
+  box.value = '';
+  status.textContent = 'نظر شما با موفقیت ثبت شد. سپاسگزاریم.';
+});
+</script>
+ body{max-width:1200px;margin:8px auto;padding:10px 14px}h2{font-size:25px;margin:4px 0}.credit{font-size:24px;font-weight:bold;margin:2px 0 8px;color:#245b83}
 .preview{position:sticky;top:0;background:white;z-index:5;border:1px solid #c8d2dc;border-radius:8px;padding:5px 8px;box-shadow:0 2px 6px #0001}.preview #viewport{max-height:42vh;overflow:auto}.preview #eq{font-size:25px;margin:0 0 3px}.preview p{margin:2px 0}.preview button{font-size:16px;padding:4px 10px;margin:2px}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:5px 10px;margin-top:8px;align-items:start}.setting{border:1px solid #ddd;border-radius:6px;padding:5px 8px;min-width:0;font-size:17px}.setting input[type=range]{width:115px;padding:0;margin:3px 4px;vertical-align:middle}.setting input[type=number]{font-size:17px;padding:3px;width:58px;margin:2px}.setting input[type=checkbox]{margin:3px}.setting small{display:block;font-size:13px}.setting label{display:inline-block} @media(max-width:520px){.settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.setting{font-size:14px;padding:4px}.setting input[type=range]{width:90%;display:block}.credit{font-size:21px}.preview #viewport{max-height:32vh}}
 .sign-toggle{display:inline-block;background:#174e87;color:white;border:2px solid #10375f;border-radius:8px;font-size:19px;font-weight:bold;padding:8px 12px;cursor:pointer;min-height:44px;white-space:normal} .sign-toggle:focus{outline:3px solid #e8a000} @media(max-width:520px){.sign-toggle{font-size:15px;margin:2px 0;width:100%;padding:5px}}
 </style><h2>جمع اعداد صحیح و گویا روی محور</h2><p class="credit">طراح ابزار: رضا شیری</p><section class="preview"><div id="eq"></div><div id="viewport"><svg style="font-family: B Nazanin, Nazanin, Tahoma, Arial, sans-serif; direction:ltr" id="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280"></svg></div><p><button id="copy">کپی تصویر</button> <span id="status"></span> <button id="save">ذخیره تصویر PNG</button></p></section><div class="settings"><div class="setting"><label>عدد اول <input id="a" inputmode="numeric" type="number" value="3" min="-50" max="50"></label> <button type="button" class="sign-toggle" data-target="a" aria-label="تغییر علامت عدد">تغییر علامت (+ / −)</button></div><div class="setting"><label>عدد دوم <input id="b" inputmode="numeric" type="number" value="-5" min="-50" max="50"></label> <button type="button" class="sign-toggle" data-target="b" aria-label="تغییر علامت عدد">تغییر علامت (+ / −)</button></div><div class="setting"><label>مخرج مشترک <input id="den" type="number" min="1" max="12" value="1"></label>
